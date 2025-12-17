@@ -1,17 +1,21 @@
 import React from 'react';
 
+// Composant pour afficher les statistiques des produits
 function Statistics({ products }) {
-  // Calcul des statistiques
+  // Calcul du nombre total de produits
   const totalProducts = products.length;
   
+  // Calcul du prix moyen en CFA
   const averagePrice = products.length > 0
     ? Math.round((products.reduce((sum, product) => sum + product.price, 0) / products.length) * 655)
     : 0;
   
+  // Calcul du prix minimum en CFA
   const minPrice = products.length > 0
     ? Math.round(Math.min(...products.map(p => p.price)) * 655)
     : 0;
   
+  // Calcul du prix maximum en CFA
   const maxPrice = products.length > 0
     ? Math.round(Math.max(...products.map(p => p.price)) * 655)
     : 0;

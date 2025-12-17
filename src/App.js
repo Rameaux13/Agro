@@ -3,14 +3,17 @@ import { useState, useEffect } from 'react';
 import FeaturedProducts from './components/FeaturedProducts';
 import ProductList from './components/ProductList';
 import Statistics from './components/Statistics';
+import Footer from './components/Footer';
 
+// Composant principal de l'application
 function App() {
+  // États pour gérer les produits, le chargement et les erreurs
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Récupération des produits depuis l'API au chargement
   useEffect(() => {
-    // Récupération des produits depuis l'API
     fetch('https://api.escuelajs.co/api/v1/products')
       .then(response => {
         if (!response.ok) {
@@ -28,10 +31,12 @@ function App() {
       });
   }, []);
 
+  // Affichage pendant le chargement
   if (loading) {
     return <div className="App"><div className="loading">Chargement des produits...</div></div>;
   }
 
+  // Affichage en cas d'erreur
   if (error) {
     return <div className="App"><p className="error">Erreur : {error}</p></div>;
   }
@@ -39,13 +44,13 @@ function App() {
   return (
     <div className="App">
       <header className="header">
-        <h1>🌿 AgroMap Shop</h1>
-        <p className="subtitle">Votre marketplace de produits naturels</p>
+        <h1>🌿 AgroMap</h1>
       </header>
       
       <Statistics products={products} />
       <FeaturedProducts products={products} />
       <ProductList products={products} />
+      <Footer />
     </div>
   );
 }
